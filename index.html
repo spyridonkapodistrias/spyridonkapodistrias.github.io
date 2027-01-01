@@ -5,6 +5,10 @@
 <title>Spyridon Kapodistrias, automation engineer</title>
 <meta name="claude:search" content="Portfolio site of an automation engineer. The first screen has a short introduction and a portrait space. Below it are work projects, personal projects, university projects, experience and contact details, with simple diagrams in dark blue and white. Also: engineering portfolio, PLC programmer website, online CV.">
 <meta name="description" content="PLC programming, robot integration and commissioning. Projects by Spyridon Kapodistrias.">
+<link rel="canonical" href="https://spyridonkapodistrias.github.io/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://spyridonkapodistrias.github.io/"><meta property="og:title" content="Spyridon Kapodistrias, Automation Engineer">
+<meta property="og:description" content="PLC programming, robot integration and commissioning. Projects by Spyridon Kapodistrias."><meta property="og:image" content="https://spyridonkapodistrias.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Spyridon Kapodistrias, Automation Engineer"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317445c'/%3E%3Cpath d='M18 50V30L36 16L48 32' fill='none' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
@@ -30,7 +34,7 @@ nav a{padding:10px 0;text-decoration:none;font-weight:500}nav a:first-child{font
 .lead{margin:14px 0 clamp(26px,3vw,44px);color:var(--soft);font-size:18px}
 figure{margin:0;position:relative}figure img{display:block;width:100%;height:auto}
 .proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,64px);align-items:center;padding:clamp(30px,4vw,52px) 0;border-top:2px solid var(--line);position:relative}
-.proj:nth-of-type(even)>figure{order:2}.proj figure{background:var(--panel);padding:clamp(12px,2vw,26px);border-radius:6px}
+.proj:nth-of-type(even)>.pics{order:2}.pics{display:grid;gap:18px}.proj figure{background:var(--panel);padding:clamp(12px,2vw,26px);border-radius:6px}
 dl{margin:18px 0 0;display:grid;gap:12px}dt{font-weight:600;color:var(--accink)}dd{margin:2px 0 0;max-width:62ch}
 .tags{margin-top:16px;color:var(--soft);font-size:15px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3.4vw,48px) clamp(20px,2.6vw,36px);margin-top:clamp(26px,3vw,44px)}
@@ -45,8 +49,9 @@ nav a.bored{border:2px solid #8cc8e6;border-radius:4px;padding:6px 14px}nav a.bo
 .dial{display:block;margin-bottom:16px}.dial span{display:flex;justify-content:space-between;font-weight:600}.dial output{font-variant-numeric:tabular-nums}.dial input{width:100%;height:36px;margin:0;accent-color:var(--wire)}
 .weldbtn{min-height:50px;width:100%;border:0;border-radius:4px;background:var(--acc);color:#fff;font:600 18px Barlow,"Segoe UI",sans-serif;cursor:pointer}.weldbtn:hover:not(:disabled){filter:brightness(1.15)}.weldbtn:disabled{opacity:.55;cursor:default}
 .say{margin-top:16px;padding:14px 16px;border-radius:4px;background:var(--panel);min-height:84px;max-width:none}.say.bad{background:#a3272c;color:#fff}.say.good{background:#1f6b4a;color:#fff}.keys{margin-top:12px;font-size:15px;color:var(--soft)}
+.grp{font-size:clamp(28px,3.2vw,38px);margin-top:clamp(40px,5vw,64px);padding-top:clamp(26px,3vw,40px);border-top:2px solid var(--line)}.grp+.cards{margin-top:clamp(20px,2.4vw,30px)}.card p+p:not(.tags){margin-top:10px}
 .half h2+.row{margin-top:0}.edu{margin-top:clamp(40px,5vw,64px)}.tool label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tool input{width:80px;min-height:40px;font:inherit;padding:0 8px}
-@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even)>figure{order:0}}@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even)>.pics{order:0}}@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
 .half{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,5vw,80px)}.half h2{margin-bottom:26px}
 .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 28px;padding:20px 0;border-top:2px solid var(--line);position:relative}.row b{font:700 24px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;display:block}.row span{color:var(--soft);font-weight:500}
 .skill{padding:14px 0;border-top:2px solid var(--line);position:relative}.skill b{display:block;color:var(--accink)}
@@ -91,7 +96,8 @@ footer{background:var(--field);color:#fff}footer h2{margin-bottom:22px}footer dl
    "a": "The CNC machines were loaded by a 14-axis, dual-arm robot. The goal was a simpler cell that is easier to maintain.",
    "b": "I analysed the existing program in detail, then programmed a new cell around a single compact 6-axis robot.",
    "c": "The same cell design works with three different types of CNC machine, one machine at a time. It keeps about the same cycle time and is simpler to maintain. Several units are planned.",
-   "tags": "Omron NX, Structured Text, 6-axis robot, Modbus TCP, OPC UA"
+   "tags": "Omron NX, Structured Text, 6-axis robot, Modbus TCP, OPC UA",
+   "d": "The PLC coordinates the whole cell. It commands the robot over Modbus TCP, talks to the software of the CNC machine over TCP/IP, and exchanges data with the operator screen over OPC UA. The same cell runs many different CNC programs."
   },
   {
    "art": "two",
@@ -109,7 +115,9 @@ footer{background:var(--field);color:#fff}footer h2{margin-bottom:22px}footer dl
    "a": "A new type of robot was introduced, and the existing PLC-robot exchange was made for the previous one. The new robots needed their own standard.",
    "b": "I wrote a new exchange standard between the Omron PLC and the new robots, with the same signals and the same handshake every time.",
    "c": "It runs unchanged on three machines and is the starting point for new projects.",
-   "tags": "Omron NX, Structured Text, new robot controller"
+   "tags": "Omron NX, Structured Text, new robot controller",
+   "art2": "shake",
+   "d": "A handshake makes sure neither side guesses. The PLC sends a command, the robot confirms it, reports when it has finished, and both return to ready before the next one. If the robot reports an error or stops answering, the PLC stops the sequence and shows an alarm. The second drawing is a simplified, generic version."
   },
   {
    "big": 1,
@@ -127,7 +135,8 @@ footer{background:var(--field);color:#fff}footer h2{margin-bottom:22px}footer dl
    "a": "The next cell had to handle new part types and use a new welding controller, and the operator needed control over more of the welding parameters.",
    "b": "I accessed the welding parameters over EtherNet/IP, with both cyclic and acyclic communication, and made them adjustable from the HMI. I also cleaned up the code and wrote a clear, robust standard for how the two robots cooperate safely.",
    "c": "Operators can change more welding parameters directly from the HMI, the cooperation between the robots follows one clear standard, and the code is much easier to understand.",
-   "tags": "Omron, EtherNet/IP, cyclic and acyclic messaging, HMI, two 6-axis robots"
+   "tags": "Omron, EtherNet/IP, cyclic and acyclic messaging, HMI, two 6-axis robots",
+   "d": "Cyclic communication carries the data that is needed all the time. Acyclic messages read or write a setting only when it is needed, so many parameters can be reached without filling the cyclic data."
   },
   {
    "art": "logo",
@@ -160,14 +169,8 @@ footer{background:var(--field);color:#fff}footer h2{margin-bottom:22px}footer dl
    "tags": "Omron, Structured Text"
   },
   {
-   "art": "hmi",
-   "title": "HMI for an assembly machine",
-   "a": "The operator interface of an automatic assembly machine.",
-   "tags": "HMI"
-  },
-  {
    "art": "rep",
-   "title": "Standard robot cells design for packaging",
+   "title": "Standard robot cell design for packaging",
    "a": "Computer-aided design of robot cells for two types of robot, each repeated in more than ten installations, with sheet-metal and other parts designed in SolidWorks.",
    "tags": "SolidWorks"
   }
@@ -229,31 +232,16 @@ footer{background:var(--field);color:#fff}footer h2{margin-bottom:22px}footer dl
    "when": "2022 to 2023",
    "title": "Junior Automation Engineer, Kotronis Packaging",
    "a": "Malamata, Greece. Managed automation projects, designed robot cells and sheet-metal parts in SolidWorks, supported technicians and shift engineers with robots, grippers, cameras and molds, and trained mechanical engineering interns."
-  },
-  {
-   "when": "2021 to 2022",
-   "title": "Mechanical Engineering Intern, Desion",
-   "a": "Darmstadt, Germany. Six months of research and development in camera-based robot control. Tested autonomous sorting systems, built housings and test environments, and made CAD drawings in CATIA V5 and Autodesk Inventor."
-  },
-  {
-   "when": "Summer 2020",
-   "title": "R&D Intern, Industrial Systems Institute",
-   "a": "Patras, Greece. Modeling and control of unmanned aerial vehicles, at an institute of the Athena Research Center."
-  },
-  {
-   "when": "Summer 2018",
-   "title": "Quality Control Analyst, ELVALHALCOR",
-   "a": "Athens, Greece. Summer job in the quality control department, and my first experience in industry."
   }
  ],
  "skills": [
   {
    "title": "PLC and safety",
-   "a": "Omron NX in Sysmac Studio, Structured Text, safety PLCs, safe motion"
+   "a": "Omron NX in Sysmac Studio, Structured Text, SICK Flexi Soft, safe motion; some B&R and Siemens"
   },
   {
    "title": "Robots and vision",
-   "a": "6-axis and dual-arm robots, vision systems, PLC integration"
+   "a": "PLC integration of ABB and Epson robots, 6-axis and dual-arm; Cognex vision systems; cell design for Stäubli and Yushin robots"
   },
   {
    "title": "Networks",
@@ -279,6 +267,24 @@ footer{background:var(--field);color:#fff}footer h2{margin-bottom:22px}footer dl
    "title": "Integrated Master's, University of Patras",
    "a": "Mechanical Engineering & Aeronautics, 8.30/10."
   }
+ ],
+ "cv": "CV_Spyridon_Kapodistrias.pdf",
+ "early": [
+  {
+   "when": "2021 to 2022",
+   "title": "Mechanical Engineering Intern, Desion",
+   "a": "Darmstadt, Germany. Six months of research and development in camera-based robot control. Tested autonomous sorting systems, built housings and test environments, and made CAD drawings in CATIA V5 and Autodesk Inventor."
+  },
+  {
+   "when": "Summer 2020",
+   "title": "R&D Intern, Industrial Systems Institute",
+   "a": "Patras, Greece. Modeling and control of unmanned aerial vehicles, at an institute of the Athena Research Center."
+  },
+  {
+   "when": "Summer 2018",
+   "title": "Quality Control Analyst, ELVALHALCOR",
+   "a": "Athens, Greece. Summer job in the quality control department, and my first experience in industry."
+  }
  ]
 }
 </script>
@@ -300,6 +306,7 @@ const ART={ // name: [label in the editor, drawing]
 cell:['PLC and three devices',()=>`<g stroke="var(--wire)" stroke-width="7" fill="none"><path d="M260 170H100V95M260 170H416V95M260 170V265"/></g>${box(190,125,140,90,'PLC',28,1)}${box(20,22,160,74,'6-axis robot')}${box(326,22,180,74,'CNC software')}${box(182,256,156,66,'HMI')}${T(24,200,'Modbus TCP',20,'start')}${T(428,200,'TCP/IP',20,'start')}${T(276,242,'OPC UA',20,'start')}`],
 biz:['Cost comparison',()=>`<path d="M70 24V282H500" fill="none" stroke="var(--steel)" stroke-width="4"/><path d="M70 238L480 44" stroke="var(--steel)" stroke-width="8" stroke-linecap="round"/><path d="M70 176L480 118" stroke="var(--wire)" stroke-width="8" stroke-linecap="round"/><path d="M262 149V282" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 8"/><circle cx="262" cy="149" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>${T(350,66,'Old cells',22,'end')}${T(484,158,'New cells',22,'end')}${T(262,310,'Payback',21)}${T(484,310,'Time',21,'end')}<g transform="rotate(-90 46 150)">${T(46,150,'Total cost',21)}</g>${T(80,336,'Shape only, not real figures',16,'start')}`],
 std:['New standard, new robot',()=>`<g fill="none" stroke-width="7"><path d="M120 150H146V82H178M330 82H386" stroke="var(--steel)" stroke-dasharray="10 9"/><path d="M120 190H146V258H178M330 258H386" stroke="var(--wire)"/></g>${box(16,120,106,100,'PLC',26)}<rect x="178" y="42" width="152" height="80" rx="6" fill="var(--bg)" stroke="var(--steel)" stroke-width="4" stroke-dasharray="10 9"/>${T(254,90,'Old standard',21)}${box(178,212,152,92,['New','standard'],25,1)}<g opacity=".55">${bot(412,126,.92,1,'#c3ced3')}</g>${bot(412,300,1.1,1,'#fff')}${T(446,156,'Previous robot',20)}${T(446,330,'New robot',20)}`],
+shake:['PLC and robot handshake',()=>`${box(24,14,140,52,'PLC',24,1)}${box(356,14,140,52,'Robot',24,1)}<path d="M94 66V330M426 66V330" stroke="var(--steel)" stroke-width="5"/>${[[1,'1. Command',118],[-1,'2. Command accepted',180],[-1,'3. Finished',242],[1,'4. Both ready again',304]].map(([d,l,y])=>`${T(260,y-12,l,20)}<path d="M${d>0?'106 '+y+'H408':'414 '+y+'H112'}m${-12*d}-10l12 ${''}10-12 10" fill="none" stroke="var(--wire)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`.replace(/m(-?\d+)-10l12 10-12 10/,(_,k)=>+k<0?'m-12-10l12 10-12 10':'m12-10l-12 10 12 10')).join('')}`],
 duo:['Two robots, one part',()=>`<rect x="60" y="250" width="400" height="22" rx="4" fill="var(--steel)"/><path d="M100 272v46M420 272v46" stroke="var(--steel)" stroke-width="16"/><rect x="206" y="214" width="108" height="36" rx="4" fill="var(--wire)"/>${bot(128,250,1.15,1,'#dfe9ee')}${bot(392,250,1.15,-1,'#dfe9ee')}<path d="M260 214V160m-34 14l16 20m52-20l-16 20" stroke="var(--wire)" stroke-width="6" stroke-linecap="round"/><circle cx="260" cy="210" r="9" fill="${S}"/>${T(260,64,'Two robots weld one part',23)}`],
 weld:['HMI, PLC and welder',()=>`<path d="M136 170H196" stroke="var(--wire)" stroke-width="7"/><path d="M300 146H392M300 196H392" stroke="var(--wire)" stroke-width="7"/><path d="M300 196H392" stroke="var(--panel)" stroke-width="8" stroke-dasharray="9 14"/><rect x="16" y="96" width="124" height="148" rx="8" fill="var(--bg)" stroke="var(--wire)" stroke-width="4"/>${T(78,128,'HMI',23)}${[[150,96],[180,62],[210,82]].map(p=>`<path d="M36 ${p[0]}H120" stroke="var(--steel)" stroke-width="6" stroke-linecap="round"/><circle cx="${p[1]}" cy="${p[0]}" r="10" fill="var(--wire)"/>`).join('')}${box(196,110,106,120,'PLC',26,1)}${box(392,110,112,120,'Welder')}${T(347,130,'Cyclic',19)}${T(347,228,'Acyclic',19)}${T(347,84,'EtherNet/IP',22)}${T(78,276,'Operator sets',20)}${T(78,300,'the parameters',20)}`],
 two:['Machine with two robots',()=>`<rect x="40" y="226" width="440" height="20" rx="4" fill="${G}"/><path d="M80 246v36M440 246v36" stroke="${G}" stroke-width="14"/><rect x="222" y="176" width="76" height="50" rx="4" fill="${M}"/><circle cx="260" cy="201" r="12" fill="${N}"/>${bot(122,226,1.2,1)}${bot(402,226,.86,-1,S)}<path d="M30 40V282M490 40V282" stroke="${S}" stroke-width="4" stroke-dasharray="10 9"/>`],
@@ -318,13 +325,14 @@ drone:['Drone',()=>`<ellipse cx="260" cy="262" rx="120" ry="12" fill="#000" opac
 // ---- page
 const get=k=>k.split('.').reduce((o,p)=>o[p],D),put=(k,v)=>{const p=k.split('.'),l=p.pop();p.reduce((o,q)=>o[q],D)[l]=v;dirty=true};
 const e=(tag,k,c='')=>`<${tag}${c?` class="${c}"`:''}${edit?` data-k="${k}" contenteditable="plaintext-only" spellcheck="false"`:''}>${esc(get(k))}</${tag}>`;
-const LIGHT=['cell','biz','std','duo','weld'];
+const LIGHT=['cell','biz','std','duo','weld','shake'];
+const size=p=>+p.big||0; // 1 = large, 0 = small
 // drawings made for the dark cards get darker lines when they are shown large
 const draw=(p,a,big)=>big&&!LIGHT.includes(p.art)?a[1]().replaceAll(G,'var(--steel)').replaceAll('stroke="#fff"','stroke="var(--wire)"').replaceAll(`stroke="${S}"`,'stroke="var(--wire)"'):big?a[1]().replaceAll(G,'var(--steel)'):a[1]();
-const fig=(p,k,big)=>{const a=ART[p.art]||ART.exp;return `<figure${big?'':' class="dk"'}>${p.img?`<img src="${esc(p.img)}" alt="${esc(p.title)}">`:`<svg viewBox="0 0 520 ${LIGHT.includes(p.art)?340:300}" ${LIGHT.includes(p.art)&&!big?'style="background:var(--panel)"':''} aria-hidden="true">${draw(p,a,big)}</svg>`}${edit?`<button class="pic" data-do="pic" data-k="${k}" type="button">Use my picture</button>`:''}</figure>`};
-const tools=(k,s)=>edit?`<div class="tool"><button data-do="up" data-k="${k}" type="button">Move up</button><button data-do="down" data-k="${k}" type="button">Move down</button>${s?`<select data-art="${k}" aria-label="Drawing">${Object.keys(ART).map(a=>`<option value="${a}"${get(k).art===a?' selected':''}>${ART[a][0]}</option>`).join('')}</select>`:''}${s===2?`<button data-do="size" data-k="${k}" type="button">${get(k).big?'Make small':'Make large'}</button>`:''}<button data-do="del" data-k="${k}" type="button">Delete</button></div>`:'';
+const fig=(p,k,big)=>{const a=ART[p.art]||ART.exp;return `<figure${big||LIGHT.includes(p.art)?'':' class="dk"'}>${p.img?`<img src="${esc(p.img)}" alt="${esc(p.title)}">`:`<svg viewBox="0 ${LIGHT.includes(p.art)&&!big?28:0} 520 ${LIGHT.includes(p.art)&&big?340:300}" ${LIGHT.includes(p.art)&&!big?'style="background:var(--panel)"':''} aria-hidden="true">${draw(p,a,big)}</svg>`}${edit?`<button class="pic" data-do="pic" data-k="${k}" type="button">Use my picture</button>`:''}</figure>`};
+const tools=(k,s)=>edit?`<div class="tool"><button data-do="up" data-k="${k}" type="button">Move up</button><button data-do="down" data-k="${k}" type="button">Move down</button>${s?`<select data-art="${k}" aria-label="Drawing">${Object.keys(ART).map(a=>`<option value="${a}"${get(k).art===a?' selected':''}>${ART[a][0]}</option>`).join('')}</select>`:''}${s===2?`<button data-do="size" data-k="${k}" type="button">${size(get(k))?'Make small':'Make large'}</button>`:''}<button data-do="del" data-k="${k}" type="button">Delete</button></div>`:'';
 const card=(p,k,s)=>`<article class="card">${fig(p,k)}${e('h3',k+'.title')}${e('p',k+'.a')}${e('p',k+'.tags','tags')}${tools(k,s)}</article>`;
-const large=(p,k)=>`<article class="proj">${fig(p,k,1)}<div>${e('h3',k+'.title')}<dl>${[['a','The problem'],['b','What I did'],['c','The result']].map(x=>edit||p[x[0]]?`<div><dt>${x[1]}</dt>${e('dd',k+'.'+x[0])}</div>`:'').join('')}</dl>${e('p',k+'.tags','tags')}${tools(k,2)}</div></article>`;
+const large=(p,k)=>`<article class="proj"><div class="pics">${fig(p,k,1)}${p.art2?`<figure><svg viewBox="0 0 520 340" aria-hidden="true">${ART[p.art2][1]()}</svg></figure>`:''}</div><div>${e('h3',k+'.title')}<dl>${[['a','The problem'],['b','What I did'],['d','How it works'],['c','The result']].map(x=>edit||p[x[0]]?`<div><dt>${x[1]}</dt>${e('dd',k+'.'+x[0])}</div>`:'').join('')}</dl>${e('p',k+'.tags','tags')}${tools(k,2)}</div></article>`;
 const add=(l,t)=>edit?`<button class="add" data-do="add" data-k="${l}" type="button">${t}</button>`:'';
 const list=(l,h,t)=>`<div class="in"><h2>${h}</h2><div class="cards">${D[l].map((p,i)=>card(p,l+'.'+i,1)).join('')}</div>${add(l,t)}</div>`;
 const link=(k,h)=>edit?e('span',k):`<a href="${esc(h)}">${esc(D[k])}</a>`;
@@ -407,14 +415,14 @@ const play=()=>{const my=++run,root=$('game'),g={};root.querySelectorAll('[data-
  reset();show()};
 
 const render=()=>{document.body.classList.toggle('editing',edit);$('navname').textContent=D.name;
- $('top').innerHTML=`<div>${e('h1','name')}${e('p','role','role')}${e('p','intro','intro')}<div class="go"><a class="btn on" href="#work">View projects</a><a class="btn" href="#contact">Contact</a></div></div><figure class="photo">${D.photo?`<img src="${esc(D.photo)}" alt="${esc(D.name)}">`:`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Space for a portrait photo"><path d="M50 500c0-120 60-172 150-172s150 52 150 172z" fill="#a9c0cb"/><circle cx="200" cy="212" r="82" fill="#a9c0cb"/>${T(200,456,'Your photo here',24,'middle','#17445c')}</svg>`}${edit?'<button class="pic" data-do="photo" type="button">Choose photo</button>':''}</figure>`;
+ $('top').innerHTML=`<div>${e('h1','name')}${e('p','role','role')}${e('p','intro','intro')}<div class="go"><a class="btn on" href="#work">View projects</a>${D.cv?`<a class="btn" href="${esc(D.cv)}" target="_blank" rel="noopener">View CV (PDF)</a>`:''}<a class="btn" href="#contact">Contact</a></div></div><figure class="photo">${D.photo?`<img src="${esc(D.photo)}" alt="${esc(D.name)}">`:`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Space for a portrait photo"><path d="M50 500c0-120 60-172 150-172s150 52 150 172z" fill="#a9c0cb"/><circle cx="200" cy="212" r="82" fill="#a9c0cb"/>${T(200,456,'Your photo here',24,'middle','#17445c')}</svg>`}${edit?'<button class="pic" data-do="photo" type="button">Choose photo</button>':''}</figure>`;
  const w=D.work.map((p,i)=>[p,'work.'+i]);
- $('work').innerHTML=`<div class="in"><h2>Work projects</h2>${e('p','worknote','lead')}${w.filter(x=>x[0].big).map(x=>large(...x)).join('')}<div class="cards">${w.filter(x=>!x[0].big).map(x=>card(...x,2)).join('')}</div>${add('work','Add a work project')}</div>`;
+ $('work').innerHTML=`<div class="in"><h2>Work projects</h2>${e('p','worknote','lead')}${w.filter(x=>size(x[0])===1).map(x=>large(...x)).join('')}${[[0,'Smaller projects',(p,k)=>card(p,k,2)]].map(([n,h,f])=>{const l=w.filter(x=>size(x[0])===n);return l.length?`<h3 class="grp">${h}</h3><div class="cards">${l.map(x=>f(...x)).join('')}</div>`:''}).join('')}${add('work','Add a work project')}</div>`;
  const off=D.game.off;$('navgame').hidden=!!off;$('navgame').textContent=D.game.button;$('game').hidden=off&&!edit;
  const num=(k,l)=>`<label>${l} <input type="number" step="any" data-num="${k}" value="${get(k)}"></label>`;
  $('game').innerHTML=`<div class="in">${e('h2','game.title')}${e('p','game.a','lead')}${GAME}${edit?`<div class="tool"><label>Shortcut text ${e('b','game.button')}</label></div><div class="tool">${num('game.good_temperature.0','Good temperature from')}${num('game.good_temperature.1','to')}${num('game.good_time.0','Good time from')}${num('game.good_time.1','to')}</div><div class="tool"><button data-do="game" type="button">${off?'Show the game on the site':'Hide the game on the site'}</button></div>`:''}</div>`;play();
  $('own').innerHTML=list('own','Personal projects','Add a personal project');$('uni').innerHTML=list('uni','University projects','Add a university project');
- $('path').innerHTML=`<div class="in half"><div><h2>Experience</h2>${rows('jobs')}${add('jobs','Add a job')}<h2 class="edu">Education</h2>${rows('edu')}${add('edu','Add education')}</div><div><h2>Technical skills</h2>${D.skills.map((j,i)=>{const k='skills.'+i;return `<div class="skill">${e('b',k+'.title')}${e('div',k+'.a')}${tools(k)}</div>`}).join('')}${add('skills','Add a skill group')}</div></div>`;
+ $('path').innerHTML=`<div class="in half"><div><h2>Experience</h2>${rows('jobs')}${add('jobs','Add a job')}<h2 class="edu">Earlier experience</h2>${rows('early')}${add('early','Add an earlier job')}<h2 class="edu">Education</h2>${rows('edu')}${add('edu','Add education')}</div><div><h2>Technical skills</h2>${D.skills.map((j,i)=>{const k='skills.'+i;return `<div class="skill">${e('b',k+'.title')}${e('div',k+'.a')}${tools(k)}</div>`}).join('')}${add('skills','Add a skill group')}</div></div>`;
  $('contact').innerHTML=`<div class="in"><h2>Contact</h2><dl><div><dt>Email</dt><dd>${link('email','mailto:'+D.email)}</dd></div><div><dt>LinkedIn</dt><dd>${link('linkedin','https://www.linkedin.com/in/'+encodeURIComponent(D.linkedin)+'/')}</dd></div></dl></div>`};
 render();
 // ---- editing, only for the file on your own computer
@@ -430,10 +438,10 @@ if(location.protocol==='file:'){
  document.addEventListener('change',ev=>{const n=ev.target.dataset?.num;if(n&&isFinite(parseFloat(ev.target.value))){put(n,parseFloat(ev.target.value));return}const k=ev.target.dataset?.art;if(k){put(k+'.art',ev.target.value);delete get(k).img;render()}});
  document.addEventListener('click',ev=>{const b=ev.target.closest('[data-do]');if(!b)return;const a=b.dataset.do,k=b.dataset.k;
   if(a==='game'){D.game.off=!D.game.off;dirty=true;return render()}if(a==='photo')return pick(v=>D.photo=v);if(a==='pic')return pick(v=>get(k).img=v);
-  if(a==='add'){D[k].push(k==='jobs'||k==='edu'?{when:'Dates',title:'Title',a:'Description'}:k==='skills'?{title:'Group',a:'Skills'}:{art:'exp',title:'New project',a:'What it is and what you did.',b:'',c:'',tags:'Tools used'})}
-  else{const [l,n]=k.split('.'),i=+n,s=D[l],same=x=>!!x.big===!!s[i].big;
+  if(a==='add'){D[k].push(k==='jobs'||k==='edu'||k==='early'?{when:'Dates',title:'Title',a:'Description'}:k==='skills'?{title:'Group',a:'Skills'}:{art:'exp',title:'New project',a:'What it is and what you did.',b:'',c:'',d:'',tags:'Tools used'})}
+  else{const [l,n]=k.split('.'),i=+n,s=D[l],same=x=>size(x)===size(s[i]);
    if(a==='del'){if(b.textContent!=='Click again to delete'){b.textContent='Click again to delete';return}s.splice(i,1)}
-   if(a==='size'){const p=s[i];p.big=p.big?0:1;p.b=p.b||'';p.c=p.c||''}
+   if(a==='size'){const p=s[i];p.big=size(p)?0:1;p.b=p.b||'';p.c=p.c||'';p.d=p.d||''}
    if(a==='up'){let j=i-1;while(j>=0&&!same(s[j]))j--;if(j>=0)[s[i],s[j]]=[s[j],s[i]]}
    if(a==='down'){let j=i+1;while(j<s.length&&!same(s[j]))j++;if(j<s.length)[s[i],s[j]]=[s[j],s[i]]}}
   dirty=true;render()});
