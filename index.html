@@ -95,7 +95,7 @@ footer{background:var(--field);color:#fff}footer h2{margin-bottom:22px}footer dl
    "title": "A robot cell that loads CNC machines",
    "a": "The CNC machines were loaded by a 14-axis, dual-arm robot. The goal was a simpler cell that is easier to maintain.",
    "b": "I analysed the existing program in detail, then programmed a new cell around a single compact 6-axis robot.",
-   "c": "The same cell design works with three different types of CNC machine, one machine at a time. It keeps about the same cycle time and is simpler to maintain. Several units are planned.",
+   "c": "The control architecture supports three different CNC machine types through a common PLC application, with one machine connected and operated at a time. It keeps about the same cycle time and is simpler to maintain. Several units are planned.",
    "tags": "Omron NX, Structured Text, 6-axis robot, Modbus TCP, OPC UA",
    "d": "The PLC coordinates the whole cell. It commands the robot over Modbus TCP, talks to the software of the CNC machine over TCP/IP, and exchanges data with the operator screen over OPC UA. The same cell runs many different CNC programs."
   },
@@ -106,7 +106,7 @@ footer{background:var(--field);color:#fff}footer h2{margin-bottom:22px}footer dl
    "tags": "Omron, safety PLC, two 6-axis robots",
    "big": 1,
    "b": "I programmed both the PLC and the safety PLC.",
-   "c": "Both robots and the safety system run on my programs. It was my first project in the job."
+   "c": "The machine runs on my PLC and safety software, which coordinates both robots. This was my first project in the job."
   },
   {
    "big": 1,
@@ -114,7 +114,7 @@ footer{background:var(--field);color:#fff}footer h2{margin-bottom:22px}footer dl
    "title": "A new standard for a new robot type",
    "a": "A new type of robot was introduced, and the existing PLC-robot exchange was made for the previous one. The new robots needed their own standard.",
    "b": "I wrote a new exchange standard between the Omron PLC and the new robots, with the same signals and the same handshake every time.",
-   "c": "It runs unchanged on three machines and is the starting point for new projects.",
+   "c": "It runs unchanged on three machines and is the starting point for new projects. The standard reduces development effort and improves consistency across machines.",
    "tags": "Omron NX, Structured Text, new robot controller",
    "art2": "shake",
    "d": "A handshake makes sure neither side guesses. The PLC sends a command, the robot confirms it, reports when it has finished, and both return to ready before the next one. If the robot reports an error or stops answering, the PLC stops the sequence and shows an alarm. The second drawing is a simplified, generic version."
@@ -176,9 +176,9 @@ footer{background:var(--field);color:#fff}footer h2{margin-bottom:22px}footer dl
   }
  ],
  "game": {
-  "title": "Run the brazing cell",
+  "title": "Interactive brazing cell",
   "a": "Two robots hold the two halves of a metal part. Bring them together inside the copper ring, choose the temperature and time, and join them. The process is called induction brazing: the ring heats the metal without touching it, and the paste melts and joins the two halves. This is a simplified game, and the values are invented.",
-  "button": "Bored? Press here",
+  "button": "Interactive Engineering Demo",
   "good_temperature": [
    700,
    760
@@ -259,7 +259,7 @@ footer{background:var(--field);color:#fff}footer h2{margin-bottom:22px}footer dl
  "edu": [
   {
    "when": "2024 to 2025",
-   "title": "Talent program with Politecnico di Milano",
+   "title": "Operations Talent program with Politecnico di Milano",
    "a": "One of 24 selected from more than 1,500 applicants for my employer's talent program. Seminars in strategy, innovation and supply chain, and a business thesis with company leadership."
   },
   {
